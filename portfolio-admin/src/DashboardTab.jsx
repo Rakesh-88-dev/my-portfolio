@@ -2,7 +2,7 @@ import { useEffect, useState } from "react";
 import { api } from "./api/client";
 
 const PUBLIC_SITE_URL =
-  import.meta.env.VITE_PUBLIC_SITE_URL || "http://localhost:5173";
+  import.meta.env.VITE_PUBLIC_SITE_URL || "https://my-portfolio-silk-chi-37.vercel.app";
 
 export default function DashboardTab({ onNavigate }) {
   const [loading, setLoading] = useState(true);
