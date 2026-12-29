@@ -1,0 +1,117 @@
+@import "tailwindcss";
+
+:root {
+  color-scheme: dark;
+  --bg: #0a0a0a;
+  --surface: #111111;
+  --surface-elevated: #161616;
+  --border: rgba(243, 241, 232, 0.09);
+  --border-strong: rgba(243, 241, 232, 0.18);
+  --text: #f3f1e8;
+  --muted: rgba(243, 241, 232, 0.48);
+  --accent: #facc15;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html,
+body {
+  margin: 0;
+  background-color: var(--bg);
+  color: var(--text);
+  font-family: Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+/* Subtle architectural grid background */
+.admin-grid-bg {
+  background-color: var(--bg);
+  background-image:
+    linear-gradient(to right, rgba(243, 241, 232, 0.028) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(243, 241, 232, 0.028) 1px, transparent 1px);
+  background-size: 48px 48px;
+}
+
+/* Soft ambient glow */
+.admin-glow {
+  background: radial-gradient(
+    600px circle at 50% 0%,
+    rgba(250, 204, 21, 0.07),
+    transparent 65%
+  );
+}
+
+/* Custom sleek scrollbar */
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+::-webkit-scrollbar-thumb {
+  background: rgba(243, 241, 232, 0.14);
+  border-radius: 999px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: rgba(250, 204, 21, 0.45);
+}
+
+/* Smooth transitions for inputs */
+input,
+textarea,
+select {
+  transition: border-color 180ms ease, background-color 180ms ease, box-shadow 180ms ease;
+}
+
+input:focus,
+textarea:focus,
+select:focus {
+  box-shadow: 0 0 0 3px rgba(250, 204, 21, 0.12);
+}
+
+@keyframes fadeUpMask {
+  0% {
+    opacity: 0;
+    transform: translateY(22px);
+  }
+  100% {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes drawLine {
+  0% {
+    transform: scaleX(0);
+  }
+  100% {
+    transform: scaleX(1);
+  }
+}
+
+@keyframes shakeX {
+  0%, 100% { transform: translateX(0); }
+  20% { transform: translateX(-7px); }
+  40% { transform: translateX(7px); }
+  60% { transform: translateX(-4px); }
+  80% { transform: translateX(4px); }
+}
+
+.anim-fade-up {
+  opacity: 0;
+  animation: fadeUpMask 0.7s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
+.anim-draw-line {
+  transform-origin: left center;
+  transform: scaleX(0);
+  animation: drawLine 0.8s cubic-bezier(0.22, 1, 0.36, 1) 0.25s forwards;
+}
+
+.anim-shake {
+  animation: shakeX 0.42s ease-in-out;
+}

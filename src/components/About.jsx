@@ -1,15 +1,37 @@
 import { motion } from "framer-motion";
 
-function About() {
-  const skills = [
-    "Full-Stack",
-    "React",
-    "Node.js",
-    "MongoDB",
-    "AI",
-    "APIs",
-    "Real-Time",
-  ];
+const DEFAULT_PILLARS = ["Developer", "Builder", "Problem Solver"];
+const DEFAULT_SKILLS = [
+  "Full-Stack",
+  "React",
+  "Node.js",
+  "MongoDB",
+  "AI",
+  "APIs",
+  "Real-Time",
+];
+
+function About({ config }) {
+  const sectionLabel = config?.aboutSectionLabel || "About / 01";
+  const pillars =
+    Array.isArray(config?.aboutPillars) && config.aboutPillars.length > 0
+      ? config.aboutPillars
+      : DEFAULT_PILLARS;
+  const headline =
+    config?.aboutHeadline || "I BUILD\nDIGITAL\nEXPERIENCES.";
+  const bioParagraph1 =
+    config?.aboutBioParagraph1 ||
+    "I'm a full-stack developer focused on building modern web applications and intelligent digital products.";
+  const bioParagraph2 =
+    config?.aboutBioParagraph2 ||
+    "I enjoy turning ideas into working products — from designing interfaces and building APIs to integrating real-time features and AI.";
+  const currently = config?.aboutCurrently || "Building & Learning";
+  const location = config?.locationText || "India";
+  const skills =
+    Array.isArray(config?.aboutSkills) && config.aboutSkills.length > 0
+      ? config.aboutSkills
+      : DEFAULT_SKILLS;
+  const fontHeading = config?.theme?.fontHeading || undefined;
 
   return (
     <section
@@ -19,15 +41,16 @@ function About() {
       {/* Section header */}
       <div className="mb-20 flex items-start justify-between border-b border-[#f3f1e8]/20 pb-4 md:mb-28">
         <p className="text-[10px] uppercase tracking-[0.18em] md:text-xs">
-          About / 01
+          {sectionLabel}
         </p>
 
         <p className="text-right text-[10px] uppercase leading-relaxed tracking-[0.14em] opacity-50 md:text-xs">
-          Developer
-          <br />
-          Builder
-          <br />
-          Problem Solver
+          {pillars.map((pillar, idx) => (
+            <span key={`${pillar}-${idx}`}>
+              {pillar}
+              {idx < pillars.length - 1 && <br />}
+            </span>
+          ))}
         </p>
       </div>
 
@@ -36,6 +59,7 @@ function About() {
         {/* Large statement */}
         <div className="md:col-span-7">
           <motion.h2
+            style={{ fontFamily: fontHeading }}
             initial={{ opacity: 0, y: 80 }}
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true, amount: 0.25 }}
@@ -43,13 +67,9 @@ function About() {
               duration: 0.9,
               ease: [0.16, 1, 0.3, 1],
             }}
-            className="text-[16vw] font-black uppercase leading-[0.78] tracking-[-0.075em] sm:text-[13vw] md:text-[8.2vw]"
+            className="whitespace-pre-line text-[16vw] font-black uppercase leading-[0.78] tracking-[-0.075em] sm:text-[13vw] md:text-[8.2vw]"
           >
-            I BUILD
-            <br />
-            DIGITAL
-            <br />
-            EXPERIENCES.
+            {headline}
           </motion.h2>
         </div>
 
@@ -66,14 +86,11 @@ function About() {
         >
           <div className="max-w-md">
             <p className="mb-7 text-sm leading-relaxed text-[#f3f1e8]/70 md:text-base">
-              I'm a full-stack developer focused on building modern web
-              applications and intelligent digital products.
+              {bioParagraph1}
             </p>
 
             <p className="text-sm leading-relaxed text-[#f3f1e8]/70 md:text-base">
-              I enjoy turning ideas into working products — from designing
-              interfaces and building APIs to integrating real-time features
-              and AI.
+              {bioParagraph2}
             </p>
           </div>
         </motion.div>
@@ -89,7 +106,7 @@ function About() {
             </p>
 
             <p className="mt-3 text-sm uppercase tracking-[0.08em]">
-              Building & Learning
+              {currently}
             </p>
           </div>
 
@@ -100,7 +117,7 @@ function About() {
             </p>
 
             <p className="mt-3 text-sm uppercase tracking-[0.08em]">
-              India
+              {location}
             </p>
           </div>
 

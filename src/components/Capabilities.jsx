@@ -1,6 +1,6 @@
 import { motion } from "framer-motion";
 
-const capabilities = [
+const DEFAULT_CAPABILITIES = [
   {
     number: "01",
     title: "Frontend",
@@ -73,6 +73,30 @@ const capabilities = [
   },
 ];
 
+const DEFAULT_TECH_STACK = [
+  "React",
+  "JavaScript",
+  "Node.js",
+  "Express",
+  "Django",
+  "MongoDB",
+  "SQL",
+  "Tailwind CSS",
+  "Socket.io",
+  "WebRTC",
+  "Gemini",
+  "AWS",
+  "Cloudinary",
+  "Git",
+  "GitHub",
+];
+
+const DEFAULT_CARE_ABOUT = [
+  "Useful products.",
+  "Clean systems.",
+  "Good experiences.",
+];
+
 const reveal = {
   hidden: {
     opacity: 0,
@@ -88,16 +112,14 @@ const reveal = {
   },
 };
 
-function CapabilityRow({ item }) {
+function CapabilityRow({ item, accentColor, fontHeading }) {
   return (
     <motion.div
       initial="hidden"
       whileInView="visible"
-      viewport={{
-        once: true,
-        amount: 0.15,
-      }}
+      viewport={{ once: true, amount: 0.15 }}
       variants={reveal}
+      style={{ "--cap-accent": accentColor }}
       className="
         group
         relative
@@ -105,59 +127,25 @@ function CapabilityRow({ item }) {
         border-black/15
         transition-colors
         duration-500
-        hover:bg-[#facc15]
+        hover:bg-[var(--cap-accent)]
       "
     >
-      <div
-        className="
-          grid
-          gap-8
-          py-10
-          md:grid-cols-12
-          md:py-14
-          lg:py-16
-        "
-      >
-        {/* =========================================
-            NUMBER
-        ========================================== */}
-
+      <div className="grid gap-8 py-10 md:grid-cols-12 md:py-14 lg:py-16">
+        {/* NUMBER */}
         <div className="md:col-span-2">
           <div className="flex items-center gap-3">
-            <span
-              className="
-                text-xs
-                font-medium
-                tracking-[0.2em]
-                text-black/35
-                transition-colors
-                duration-300
-                group-hover:text-black
-              "
-            >
+            <span className="text-xs font-medium tracking-[0.2em] text-black/35 transition-colors duration-300 group-hover:text-black">
               {item.number}
             </span>
 
-            <span
-              className="
-                h-px
-                w-8
-                bg-black/15
-                transition-all
-                duration-500
-                group-hover:w-14
-                group-hover:bg-black
-              "
-            />
+            <span className="h-px w-8 bg-black/15 transition-all duration-500 group-hover:w-14 group-hover:bg-black" />
           </div>
         </div>
 
-        {/* =========================================
-            TITLE
-        ========================================== */}
-
+        {/* TITLE */}
         <div className="md:col-span-4">
           <h3
+            style={{ fontFamily: fontHeading }}
             className="
               text-4xl
               font-medium
@@ -176,34 +164,17 @@ function CapabilityRow({ item }) {
           </h3>
         </div>
 
-        {/* =========================================
-            DESCRIPTION
-        ========================================== */}
-
+        {/* DESCRIPTION */}
         <div className="md:col-span-3">
-          <p
-            className="
-              max-w-sm
-              text-sm
-              leading-relaxed
-              text-black/55
-              transition-colors
-              duration-300
-              group-hover:text-black
-              md:text-base
-            "
-          >
+          <p className="max-w-sm text-sm leading-relaxed text-black/55 transition-colors duration-300 group-hover:text-black md:text-base">
             {item.description}
           </p>
         </div>
 
-        {/* =========================================
-            TECHNOLOGIES
-        ========================================== */}
-
+        {/* TECHNOLOGIES */}
         <div className="md:col-span-3">
           <div className="flex flex-wrap gap-2">
-            {item.technologies.map((technology) => (
+            {(item.technologies || []).map((technology) => (
               <span
                 key={technology}
                 className="
@@ -228,29 +199,34 @@ function CapabilityRow({ item }) {
         </div>
       </div>
 
-      {/* =========================================
-          BOTTOM BLACK ACCENT LINE
-      ========================================== */}
-
-      <div
-        className="
-          absolute
-          bottom-0
-          left-0
-          h-[2px]
-          w-0
-          bg-black
-          transition-all
-          duration-500
-          ease-out
-          group-hover:w-full
-        "
-      />
+      {/* BOTTOM BLACK ACCENT LINE */}
+      <div className="absolute bottom-0 left-0 h-[2px] w-0 bg-black transition-all duration-500 ease-out group-hover:w-full" />
     </motion.div>
   );
 }
 
-function Capabilities() {
+function Capabilities({ config }) {
+  const sectionLabel = config?.capabilitiesLabel || "Capabilities / 05";
+  const headline = config?.capabilitiesHeadline || "How I\nBuild.";
+  const approach =
+    config?.capabilitiesApproach ||
+    "I combine product thinking, full-stack engineering and emerging AI technologies to build digital experiences that are useful, expressive and built to work.";
+  const capabilities =
+    Array.isArray(config?.capabilities) && config.capabilities.length > 0
+      ? config.capabilities
+      : DEFAULT_CAPABILITIES;
+  const techStack =
+    Array.isArray(config?.techStack) && config.techStack.length > 0
+      ? config.techStack
+      : DEFAULT_TECH_STACK;
+  const careAboutValues =
+    Array.isArray(config?.careAboutValues) && config.careAboutValues.length > 0
+      ? config.careAboutValues
+      : DEFAULT_CARE_ABOUT;
+
+  const accentColor = config?.theme?.accentColor || "#facc15";
+  const fontHeading = config?.theme?.fontHeading || undefined;
+
   return (
     <section
       id="capabilities"
@@ -267,41 +243,25 @@ function Capabilities() {
       "
     >
       <div className="mx-auto max-w-[1500px]">
-
-        {/* =========================================
-            HEADER
-        ========================================== */}
-
+        {/* HEADER */}
         <motion.div
           initial="hidden"
           whileInView="visible"
-          viewport={{
-            once: true,
-            amount: 0.2,
-          }}
+          viewport={{ once: true, amount: 0.2 }}
           variants={reveal}
-          className="
-            grid
-            gap-10
-            border-b
-            border-black/15
-            pb-14
-            md:grid-cols-12
-          "
+          className="grid gap-10 border-b border-black/15 pb-14 md:grid-cols-12"
         >
-          {/* Section label */}
-
           <div className="md:col-span-3">
             <p className="text-xs font-medium uppercase tracking-[0.22em] text-black/40">
-              Capabilities / 04
+              {sectionLabel}
             </p>
           </div>
 
-          {/* Main heading */}
-
           <div className="md:col-span-9">
             <h2
+              style={{ fontFamily: fontHeading }}
               className="
+                whitespace-pre-line
                 text-[15vw]
                 font-semibold
                 leading-[0.8]
@@ -311,130 +271,65 @@ function Capabilities() {
                 lg:text-[8vw]
               "
             >
-              How I
-              <br />
-              Build.
+              {headline}
             </h2>
           </div>
         </motion.div>
 
-        {/* =========================================
-            INTRODUCTION
-        ========================================== */}
-
+        {/* INTRODUCTION */}
         <motion.div
           initial="hidden"
           whileInView="visible"
-          viewport={{
-            once: true,
-            amount: 0.2,
-          }}
+          viewport={{ once: true, amount: 0.2 }}
           variants={reveal}
-          className="
-            grid
-            gap-8
-            py-16
-            md:grid-cols-12
-            md:py-24
-          "
+          className="grid gap-8 py-16 md:grid-cols-12 md:py-24"
         >
-          {/* Label */}
-
           <div className="md:col-span-3">
             <p className="text-xs uppercase tracking-[0.2em] text-black/35">
               Approach
             </p>
           </div>
 
-          {/* Text */}
-
           <div className="md:col-span-8">
-            <p
-              className="
-                max-w-4xl
-                text-2xl
-                font-medium
-                leading-tight
-                tracking-[-0.03em]
-                sm:text-3xl
-                md:text-4xl
-                lg:text-5xl
-              "
-            >
-              I combine product thinking, full-stack engineering and emerging
-              AI technologies to build digital experiences that are useful,
-              expressive and built to work.
+            <p className="max-w-4xl text-2xl font-medium leading-tight tracking-[-0.03em] sm:text-3xl md:text-4xl lg:text-5xl">
+              {approach}
             </p>
           </div>
         </motion.div>
 
-        {/* =========================================
-            CAPABILITY LIST
-        ========================================== */}
-
+        {/* CAPABILITY LIST */}
         <div>
-          {capabilities.map((item) => (
+          {capabilities.map((item, idx) => (
             <CapabilityRow
-              key={item.number}
+              key={`${item.number}-${item.title}-${idx}`}
               item={item}
+              accentColor={accentColor}
+              fontHeading={fontHeading}
             />
           ))}
         </div>
 
-        {/* =========================================
-            TECHNOLOGY STACK
-        ========================================== */}
-
+        {/* TECHNOLOGY STACK */}
         <motion.div
           initial="hidden"
           whileInView="visible"
-          viewport={{
-            once: true,
-            amount: 0.15,
-          }}
+          viewport={{ once: true, amount: 0.15 }}
           variants={reveal}
-          className="
-            mt-24
-            border-t
-            border-black/15
-            pt-12
-            md:mt-32
-            md:pt-16
-          "
+          className="mt-24 border-t border-black/15 pt-12 md:mt-32 md:pt-16"
         >
           <div className="grid gap-8 md:grid-cols-12">
-
-            {/* Label */}
-
             <div className="md:col-span-3">
               <p className="text-xs uppercase tracking-[0.2em] text-black/35">
                 Technology Stack
               </p>
             </div>
 
-            {/* Technologies */}
-
             <div className="md:col-span-9">
               <div className="flex flex-wrap gap-x-5 gap-y-3">
-                {[
-                  "React",
-                  "JavaScript",
-                  "Node.js",
-                  "Express",
-                  "Django",
-                  "MongoDB",
-                  "SQL",
-                  "Tailwind CSS",
-                  "Socket.io",
-                  "WebRTC",
-                  "Gemini",
-                  "AWS",
-                  "Cloudinary",
-                  "Git",
-                  "GitHub",
-                ].map((technology) => (
+                {techStack.map((technology) => (
                   <span
                     key={technology}
+                    style={{ "--cap-accent": accentColor }}
                     className="
                       text-lg
                       font-medium
@@ -442,7 +337,7 @@ function Capabilities() {
                       text-black/35
                       transition-colors
                       duration-300
-                      hover:text-[#facc15]
+                      hover:text-[var(--cap-accent)]
                       sm:text-xl
                       md:text-2xl
                     "
@@ -455,66 +350,35 @@ function Capabilities() {
           </div>
         </motion.div>
 
-        {/* =========================================
-            CLOSING STATEMENT
-        ========================================== */}
-
+        {/* CLOSING STATEMENT */}
         <motion.div
           initial="hidden"
           whileInView="visible"
-          viewport={{
-            once: true,
-            amount: 0.2,
-          }}
+          viewport={{ once: true, amount: 0.2 }}
           variants={reveal}
-          className="
-            mt-24
-            border-t
-            border-black/15
-            pt-12
-            md:mt-40
-            md:pt-16
-          "
+          className="mt-24 border-t border-black/15 pt-12 md:mt-40 md:pt-16"
         >
           <div className="grid gap-8 md:grid-cols-12">
-
-            {/* Label */}
-
             <div className="md:col-span-4">
               <p className="text-xs uppercase tracking-[0.2em] text-black/35">
                 What I Care About
               </p>
             </div>
 
-            {/* Statement */}
-
             <div className="md:col-span-8">
-              <div
-                className="
-                  flex
-                  flex-wrap
-                  gap-x-4
-                  gap-y-2
-                  text-2xl
-                  font-medium
-                  tracking-tight
-                  md:text-4xl
-                "
-              >
-                <span>Useful products.</span>
-
-                <span className="text-black/25">/</span>
-
-                <span>Clean systems.</span>
-
-                <span className="text-black/25">/</span>
-
-                <span>Good experiences.</span>
+              <div className="flex flex-wrap gap-x-4 gap-y-2 text-2xl font-medium tracking-tight md:text-4xl">
+                {careAboutValues.map((value, idx) => (
+                  <span key={`${value}-${idx}`} className="inline-flex items-center gap-4">
+                    <span>{value}</span>
+                    {idx < careAboutValues.length - 1 && (
+                      <span className="text-black/25">/</span>
+                    )}
+                  </span>
+                ))}
               </div>
             </div>
           </div>
         </motion.div>
-
       </div>
     </section>
   );

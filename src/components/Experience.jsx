@@ -1,6 +1,6 @@
 import { motion } from "framer-motion";
 
-const experiences = [
+const DEFAULT_EXPERIENCES = [
   {
     year: "2025",
     type: "Experience",
@@ -36,7 +36,7 @@ const experiences = [
   },
 ];
 
-const education = [
+const DEFAULT_EDUCATION = [
   {
     year: "2026",
     degree: "Master of Computer Applications",
@@ -56,7 +56,6 @@ const reveal = {
     opacity: 0,
     y: 50,
   },
-
   visible: {
     opacity: 1,
     y: 0,
@@ -67,15 +66,12 @@ const reveal = {
   },
 };
 
-function ExperienceRow({ item, index }) {
+function ExperienceRow({ item, accentColor }) {
   return (
     <motion.article
       initial="hidden"
       whileInView="visible"
-      viewport={{
-        once: true,
-        amount: 0.15,
-      }}
+      viewport={{ once: true, amount: 0.15 }}
       variants={reveal}
       className="
         group
@@ -109,7 +105,10 @@ function ExperienceRow({ item, index }) {
             {item.role}
           </h3>
 
-          <p className="mt-3 text-sm font-medium text-[#facc15]">
+          <p
+            style={{ color: accentColor }}
+            className="mt-3 text-sm font-medium"
+          >
             {item.company}
           </p>
 
@@ -125,7 +124,7 @@ function ExperienceRow({ item, index }) {
           </p>
 
           <div className="mt-6 flex flex-wrap gap-2">
-            {item.technologies.map((technology) => (
+            {(item.technologies || []).map((technology) => (
               <span
                 key={technology}
                 className="
@@ -153,15 +152,12 @@ function ExperienceRow({ item, index }) {
   );
 }
 
-function EducationRow({ item }) {
+function EducationRow({ item, accentColor }) {
   return (
     <motion.article
       initial="hidden"
       whileInView="visible"
-      viewport={{
-        once: true,
-        amount: 0.15,
-      }}
+      viewport={{ once: true, amount: 0.15 }}
       variants={reveal}
       className="
         group
@@ -189,7 +185,10 @@ function EducationRow({ item }) {
             {item.degree}
           </h3>
 
-          <p className="mt-3 text-sm font-medium text-[#facc15]">
+          <p
+            style={{ color: accentColor }}
+            className="mt-3 text-sm font-medium"
+          >
             {item.institution}
           </p>
         </div>
@@ -205,7 +204,25 @@ function EducationRow({ item }) {
   );
 }
 
-function Experience() {
+function Experience({ config }) {
+  const sectionLabel = config?.experienceLabel || "Experience / 03";
+  const headline =
+    config?.experienceHeadline || "EXPERIENCE\n& EDUCATION.";
+  const experiences =
+    Array.isArray(config?.experiences) && config.experiences.length > 0
+      ? config.experiences
+      : DEFAULT_EXPERIENCES;
+  const education =
+    Array.isArray(config?.education) && config.education.length > 0
+      ? config.education
+      : DEFAULT_EDUCATION;
+  const currentlyLabel = config?.experienceCurrentlyLabel || "Currently";
+  const currentlyText =
+    config?.experienceCurrentlyText ||
+    "Building full-stack applications and exploring practical ways to integrate AI into useful digital products.";
+  const accentColor = config?.theme?.accentColor || "#facc15";
+  const fontHeading = config?.theme?.fontHeading || undefined;
+
   return (
     <section
       id="experience"
@@ -223,40 +240,29 @@ function Experience() {
       "
     >
       <div className="mx-auto max-w-[1500px]">
-        {/* =================================================
-            HEADER
-        ================================================= */}
-
+        {/* HEADER */}
         <motion.div
           initial="hidden"
           whileInView="visible"
-          viewport={{
-            once: true,
-            amount: 0.2,
-          }}
+          viewport={{ once: true, amount: 0.2 }}
           variants={reveal}
-          className="
-            grid
-            gap-10
-            border-b
-            border-[#f3f1e8]/15
-            pb-12
-            md:grid-cols-12
-          "
+          className="grid gap-10 border-b border-[#f3f1e8]/15 pb-12 md:grid-cols-12"
         >
           <div className="md:col-span-3">
             <div className="flex items-center gap-3">
               <span className="h-px w-10 bg-[#f3f1e8]/25" />
 
               <p className="text-[9px] uppercase tracking-[0.25em] text-[#f3f1e8]/40">
-                Experience / 03
+                {sectionLabel}
               </p>
             </div>
           </div>
 
           <div className="md:col-span-9">
             <h2
+              style={{ fontFamily: fontHeading }}
               className="
+                whitespace-pre-line
                 text-[15vw]
                 font-semibold
                 leading-[0.78]
@@ -266,17 +272,12 @@ function Experience() {
                 lg:text-[8vw]
               "
             >
-              EXPERIENCE
-              <br />
-              &amp; EDUCATION.
+              {headline}
             </h2>
           </div>
         </motion.div>
 
-        {/* =================================================
-            EXPERIENCE
-        ================================================= */}
-
+        {/* EXPERIENCE */}
         <div className="mt-20 md:mt-28">
           <div className="mb-8 md:mb-10">
             <p className="text-[9px] uppercase tracking-[0.25em] text-[#f3f1e8]/30">
@@ -286,17 +287,14 @@ function Experience() {
 
           {experiences.map((item, index) => (
             <ExperienceRow
-              key={`${item.year}-${item.role}`}
+              key={`${item.year}-${item.role}-${index}`}
               item={item}
-              index={index}
+              accentColor={accentColor}
             />
           ))}
         </div>
 
-        {/* =================================================
-            EDUCATION
-        ================================================= */}
-
+        {/* EDUCATION */}
         <div className="mt-24 md:mt-36">
           <div className="mb-8 md:mb-10">
             <p className="text-[9px] uppercase tracking-[0.25em] text-[#f3f1e8]/30">
@@ -304,39 +302,27 @@ function Experience() {
             </p>
           </div>
 
-          {education.map((item) => (
+          {education.map((item, index) => (
             <EducationRow
-              key={`${item.year}-${item.degree}`}
+              key={`${item.year}-${item.degree}-${index}`}
               item={item}
+              accentColor={accentColor}
             />
           ))}
         </div>
 
-        {/* =================================================
-            END STATEMENT
-        ================================================= */}
-
+        {/* END STATEMENT */}
         <motion.div
           initial="hidden"
           whileInView="visible"
-          viewport={{
-            once: true,
-            amount: 0.2,
-          }}
+          viewport={{ once: true, amount: 0.2 }}
           variants={reveal}
-          className="
-            mt-24
-            border-t
-            border-[#f3f1e8]/15
-            pt-10
-            md:mt-36
-            md:pt-14
-          "
+          className="mt-24 border-t border-[#f3f1e8]/15 pt-10 md:mt-36 md:pt-14"
         >
           <div className="grid gap-8 md:grid-cols-12">
             <div className="md:col-span-4">
               <p className="text-[9px] uppercase tracking-[0.25em] text-[#f3f1e8]/30">
-                Currently
+                {currentlyLabel}
               </p>
             </div>
 
@@ -354,8 +340,7 @@ function Experience() {
                   lg:text-5xl
                 "
               >
-                Building full-stack applications and exploring practical
-                ways to integrate AI into useful digital products.
+                {currentlyText}
               </p>
             </div>
           </div>
