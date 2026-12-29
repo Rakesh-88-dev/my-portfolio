@@ -11,7 +11,6 @@ import About from "./components/About";
 import Work from "./components/Work";
 import Experience from "./components/Experience";
 import Capabilities from "./components/Capabilities";
-import Certifications from "./components/Certifications";
 import Contact from "./components/Contact";
 import SmoothScroll from "./components/SmoothScroll";
 import Cursor from "./components/Cursor";
@@ -19,6 +18,8 @@ import Resume from "./components/Resume";
 
 import ProjectCaseStudy from "./pages/ProjectCaseStudy";
 import NotFound from "./pages/NotFound";
+
+const DEFAULT_API_URL = "https://my-portfolio-backend-s9ru.onrender.com/api";
 
 function loadGoogleFont(fontName) {
   if (!fontName) return;
@@ -77,7 +78,6 @@ function Home({ config, projects }) {
         <About config={config} />
         <Work config={config} projects={projects} />
         <Experience config={config} />
-        <Certifications config={config} />
         <Resume config={config} />
         <Capabilities config={config} />
         <Contact config={config} />
@@ -110,7 +110,7 @@ function App() {
 
     // Real-time Socket.io connection
     const socketUrl = (
-      import.meta.env.VITE_API_URL || "http://localhost:5000/api"
+      import.meta.env.VITE_API_URL || DEFAULT_API_URL
     ).replace(/\/api\/?$/, "");
 
     const socket = io(socketUrl);
